@@ -1,0 +1,87 @@
+/* Preview 6 · corrected first-launch experience. No legacy blue-tinted welcome. */
+#commitmentScreen.commitment-screen{
+  --cw-accent:#55a8ff;--cw-bg:#0b0b0d;--cw-surface:#1a1b1f;
+  --cw-border:#303137;--cw-text:#f7f7f9;--cw-muted:#aaaab2;
+  position:fixed;inset:0;z-index:150;overflow:auto;display:flex;
+  align-items:safe center;justify-content:center;
+  padding:max(28px,env(safe-area-inset-top)) 18px max(30px,env(safe-area-inset-bottom));
+  background:var(--cw-bg)!important;color:var(--cw-text)!important;
+  color-scheme:dark;-webkit-font-smoothing:antialiased;
+}
+html[data-ct2-theme="light"] #commitmentScreen.commitment-screen{
+  --cw-bg:#fff;--cw-surface:#f7f7f8;--cw-border:#e0e0e4;
+  --cw-text:#17171a;--cw-muted:#696971;color-scheme:light;
+}
+body.ct2-active #commitmentScreen .commitment-card,
+body.dark-mode #commitmentScreen .commitment-card{
+  width:100%;max-width:432px;border-radius:24px;
+  background:var(--cw-surface)!important;border:1px solid var(--cw-border)!important;
+  padding:30px clamp(20px,6vw,30px);color:var(--cw-text)!important;
+  box-shadow:none!important;text-align:left;
+}
+#commitmentScreen .ct7-welcome-brand{display:flex;align-items:center;gap:10px;margin-bottom:29px;}
+#commitmentScreen .ct7-welcome-brand img{
+  width:39px;height:39px;object-fit:contain;
+  /* use one-color coffee mark, no surrounding tile or text inside a circular logo */
+}
+html[data-ct2-theme="light"] #commitmentScreen .ct7-welcome-brand img{filter:invert(1);}
+#commitmentScreen .ct7-welcome-brand>span{font-size:24px;font-weight:800;letter-spacing:-1px;line-height:1;}
+#commitmentScreen .ct7-welcome-brand>span>span{color:var(--cw-accent);}
+#commitmentScreen .ct7-welcome-kicker{font-size:10px;letter-spacing:1.9px;font-weight:760;color:var(--cw-accent);margin:0 0 10px;}
+body.ct2-active #commitmentScreen .commitment-card h1,
+body.dark-mode #commitmentScreen .commitment-card h1{
+  font-size:clamp(28px,7.4vw,34px);line-height:1.13;letter-spacing:-.9px;
+  font-weight:790;color:var(--cw-text)!important;margin:0 0 13px;
+}
+body.ct2-active #commitmentScreen .commitment-card .ct7-welcome-desc,
+body.dark-mode #commitmentScreen .commitment-card .ct7-welcome-desc{
+  color:var(--cw-muted)!important;font-size:14px;line-height:1.55;
+  margin:0 0 27px;max-width:none;
+}
+#commitmentScreen #ct7-onboard-form{width:100%;}
+#commitmentScreen .ct7-field-label{display:block;margin:0 0 9px;font-size:13px;font-weight:700;color:var(--cw-text);}
+#commitmentScreen .commitment-name-input,
+#commitmentScreen #onboardGoalAmount{
+  border:1px solid var(--cw-border)!important;background:var(--cw-bg)!important;color:var(--cw-text)!important;
+  border-radius:12px;min-height:49px;padding:11px 14px;outline:none;font-size:16px;
+  box-shadow:none;max-width:100%;
+}
+#commitmentScreen .commitment-name-input{margin:0 0 24px;width:100%;text-align:left;}
+#commitmentScreen .commitment-name-input::placeholder{color:var(--cw-muted);}
+#commitmentScreen input:focus{border-color:var(--cw-accent)!important;outline:1px solid var(--cw-accent);}
+#commitmentScreen .ct7-goal-options{padding:0;margin:0;border:0;min-width:0;}
+#commitmentScreen .ct7-goal-options legend{font-size:13px;font-weight:730;margin-bottom:11px;color:var(--cw-text);}
+#commitmentScreen .ct7-goal-choice{
+  display:flex;gap:12px;align-items:center;cursor:pointer;padding:14px;
+  border:1px solid var(--cw-border);border-radius:13px;margin-bottom:9px;
+  background:var(--cw-bg);transition:border-color .18s ease;
+}
+#commitmentScreen .ct7-goal-choice:has(input:checked){border-color:var(--cw-accent);}
+#commitmentScreen .ct7-goal-choice>input{flex:0 0 auto;width:19px;height:19px;accent-color:var(--cw-accent);margin:0;}
+#commitmentScreen .ct7-goal-choice>span{display:block;min-width:0;}
+#commitmentScreen .ct7-goal-choice strong{display:block;font-size:13px;line-height:1.25;color:var(--cw-text);}
+body.ct2-active #commitmentScreen .ct7-goal-choice small,
+body.dark-mode #commitmentScreen .ct7-goal-choice small{
+  display:block;margin:4px 0 0;color:var(--cw-muted)!important;font-size:11px;line-height:1.4;
+}
+#commitmentScreen #ct7-goal-fields{margin:12px 0 16px;}
+#commitmentScreen #ct7-goal-fields[hidden]{display:none!important;}
+#commitmentScreen .ct7-limit-row{display:flex;align-items:center;gap:12px;}
+#commitmentScreen #onboardGoalAmount{width:140px;}
+#commitmentScreen .ct7-limit-row>span{font-size:12px;color:var(--cw-muted);}
+#commitmentScreen .ct7-validation{color:#ee8b86;min-height:0;font-size:12px;margin:0;}
+#commitmentScreen .ct7-validation:not(:empty){margin:8px 0;}
+#commitmentScreen .commitment-button{
+  display:flex;justify-content:center;align-items:center;gap:9px;
+  margin:20px 0 0;padding:15px 18px;min-height:50px;border:0;border-radius:14px;
+  background:var(--cw-accent)!important;color:#0a0c0e!important;
+  font-size:14px;font-weight:800;box-shadow:none!important;
+}
+#commitmentScreen .commitment-button>span{font-size:20px;line-height:1;}
+body.ct2-active #commitmentScreen .ct7-welcome-footnote,
+body.dark-mode #commitmentScreen .ct7-welcome-footnote{
+  display:block;text-align:center;color:var(--cw-muted)!important;
+  margin:16px 0 0;font-size:11px;line-height:1.5;
+}
+@media(max-height:750px){#commitmentScreen.commitment-screen{align-items:flex-start;}}
+@media(max-width:360px){body.ct2-active #commitmentScreen .commitment-card{padding:23px 18px;}#commitmentScreen .ct7-welcome-brand{margin-bottom:20px;}}

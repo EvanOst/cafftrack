@@ -1,0 +1,51 @@
+/* CaffTrack 2.0 Preview 3: targeted, reversible interface changes. */
+#ct2App .ct2-brand strong{font-size:24px;font-weight:780;letter-spacing:-.8px;line-height:1.12}
+#ct2App .ct2-symbol{background:var(--ct2-accent)!important;flex-shrink:0}
+#ct2App .ct2-goal-card .ct2-stat-track{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible!important;scroll-snap-type:none!important;gap:8px!important;margin:0!important;padding:0 0 6px!important;width:100%!important}
+#ct2App .ct2-goal-card .ct2-stat{min-width:0;max-width:100%;width:100%;flex:auto;touch-action:manipulation;scroll-snap-align:none;overflow:hidden;padding:12px 9px!important;min-height:104px}
+#ct2App .ct2-goal-card .ct2-stat strong{font-size:clamp(13px,3.9vw,19px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ct2App .ct2-goal-card .ct2-stat span:last-child{font-size:10px;line-height:1.23}
+#ct2App .ct2-option-list button[disabled]{opacity:.4;cursor:not-allowed}
+#ct2App .ct2-dock-bg{border-color:var(--ct2-border);-webkit-mask:radial-gradient(circle 39px at 50% 27px,transparent 37px,#000 38.5px)!important;mask:radial-gradient(circle 39px at 50% 27px,transparent 37px,#000 38.5px)!important}
+#ct2App .ct2-notch-outline{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;border-radius:26px}
+#ct2App .ct2-notch-outline::after{content:"";position:absolute;top:-12px;left:50%;width:78px;height:78px;border:1px solid var(--ct2-border);border-radius:50%;transform:translateX(-50%)}
+#ct2App .ct2-plus{top:-4px!important;width:60px!important;height:60px!important;border:0!important;box-shadow:0 3px 14px #0006!important;z-index:85}
+#ct2App .ct2-add-options button{transform:none!important}
+#ct2App .ct2-add-options{gap:10px;bottom:calc(98px + env(safe-area-inset-bottom))}
+#ct2App .ct2-seven-bars{width:100%;min-width:0;overflow:hidden;gap:3px}
+#ct2App .ct2-hist-bar{flex:1 1 0;min-width:0;max-width:100%;overflow:hidden}
+#ct2App .ct2-hist-bar small{max-width:100%;font-size:9px;text-align:center;overflow:hidden;text-overflow:clip;white-space:nowrap}
+#ct2App .ct2-history-summary{max-width:100%;min-width:0;overflow:hidden}
+#ct2App .ct2-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;min-width:0}
+#ct2App .ct2-form-grid .ct2-field{min-width:0}
+#ct2App .ct2-form-grid input{min-width:0;width:100%}
+#ct2App .ct3-form-subtitle{margin:17px 0 9px;font-size:15px;font-weight:700}
+#ct2App .ct3-size-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin:0 0 9px;align-items:end}
+#ct2App .ct3-size-row>.ct2-field{min-width:0}
+#ct2App .ct3-size-row>.ct2-field input{width:100%;min-width:0}
+#ct2App .ct3-remove-size{width:32px;height:39px;align-self:end;border:1px solid var(--ct2-border);border-radius:10px;background:var(--ct2-surface);color:var(--ct2-text);font-size:22px}
+#ct2App .ct3-add-size{display:inline-flex;border-radius:12px;background:var(--ct2-surface);border:1px solid var(--ct2-border);color:var(--ct2-accent);padding:10px 13px;margin:1px 0 15px;font-size:12px;font-weight:750}
+#ct2App .ct3-log-topline{margin:10px 0}
+#ct2App .ct3-log-topline .ct2-field,#ct2App .ct3-log-topline select{width:100%;max-width:100%}
+#ct2App .ct3-ounces{max-width:160px;margin:0 0 7px}
+#ct2App .ct3-rating-inline{margin:18px 0 12px;padding:14px;border:1px solid var(--ct2-border);background:var(--ct2-card);border-radius:15px}
+#ct2App .ct3-rating-inline .ct2-switch{margin:0;line-height:1.4}
+#ct2App .ct3-rating-control{margin-top:14px}
+#ct2App .ct3-rating-control[hidden]{display:none}
+#ct2App .ct3-rating-display{display:block;text-align:center;font-size:22px;margin-bottom:10px;color:var(--ct2-text)}
+#ct2App .ct3-inline-rating{display:block;width:100%;accent-color:#f7ce72;background:transparent;appearance:none;-webkit-appearance:none;height:11px;border-radius:12px;background-image:linear-gradient(to right,#d95158 0%,#e99456 27%,#f4df70 53%,#80c872 77%,#3fb88c 100%);margin:0 0 9px}
+#ct2App .ct3-inline-rating::-webkit-slider-thumb{-webkit-appearance:none;background:#fff;border:3px solid #f6f6f6;box-shadow:0 1px 4px #0005;height:23px;width:23px;border-radius:50%}
+#ct2App .ct3-inline-rating::-moz-range-thumb{background:#fff;border:2px solid #f6f6f6;height:19px;width:19px;border-radius:50%}
+#ct2App .ct3-rating-scale{font-size:10px;color:var(--ct2-quiet);display:flex;justify-content:space-between;gap:8px}
+#ct2App .ct3-crop-tool{margin:12px 0 18px;padding:15px;border:1px solid var(--ct2-border);border-radius:18px;background:var(--ct2-card)}
+#ct2App .ct3-crop-tool p{font-size:12px;color:var(--ct2-secondary);margin:0 0 12px}
+#ct2App #ct3-crop-canvas{display:block;width:180px;height:180px;max-width:100%;aspect-ratio:1;margin:0 auto 20px;border-radius:50%;outline:2px solid var(--ct2-accent);outline-offset:4px;object-fit:cover}
+#ct2App .ct3-crop-tool label{display:block;margin:12px 0;font-size:12px;color:var(--ct2-secondary)}
+#ct2App .ct3-crop-tool input{width:100%;display:block;accent-color:var(--ct2-accent);margin:8px 0}
+#ct2App .ct2-profile-avatar{border:0;cursor:pointer;background-position:center;background-size:cover}
+#ct2App .ct2-profile-avatar.ct3-has-photo{font-size:0;color:transparent}
+#ct2App .ct2-profile-avatar.ct3-has-photo span{font-size:15px}
+#ct2App .ct3-goal-events{margin-top:24px;border-top:1px solid var(--ct2-border);padding:15px 0;font-size:12px}
+#ct2App .ct3-goal-events>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;color:var(--ct2-secondary)}
+#ct2App .ct3-goal-events button{background:var(--ct2-surface);border:1px solid var(--ct2-border);color:var(--ct2-accent);border-radius:8px;padding:6px 9px;font-size:11px}
+@media(max-width:370px){#ct2App .ct2-goal-card .ct2-stat{padding:9px 6px!important;min-height:96px}#ct2App .ct2-goal-card .ct2-stat strong{font-size:13px}#ct2App .ct2-goal-card .ct2-stat span:last-child{font-size:9px}#ct2App .ct2-brand strong{font-size:22px}#ct2App .ct3-size-row{gap:6px}}

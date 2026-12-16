@@ -1,0 +1,89 @@
+/* CaffTrack Preview 4: goal-aware chart, drink picker, photo and dock refinements. */
+#ct2App .ct2-plus{
+  top:-26.5px!important;
+  width:60px!important;height:60px!important;
+  border:0!important;z-index:85;
+  box-shadow:0 3px 14px #0007!important;
+}
+/* The center of the carved hole is aligned with the center of the raised button;
+   its radius is 8px larger so the entire bottom semicircle keeps the same gap. */
+#ct2App .ct2-dock-bg{
+  -webkit-mask-image:radial-gradient(circle 38px at 50% 3.5px,transparent 37px,#000 38px)!important;
+  mask-image:radial-gradient(circle 38px at 50% 3.5px,transparent 37px,#000 38px)!important;
+}
+#ct2App .ct2-notch-outline::after{
+  top:-34.5px;left:50%;width:76px;height:76px;border-radius:50%;
+  border:1px solid var(--ct2-border);transform:translateX(-50%);
+}
+#ct2App .ct2-notch-outline{z-index:1;pointer-events:none}
+#ct2App .ct2-add-options{bottom:calc(110px + env(safe-area-inset-bottom));}
+#ct2App .ct4-delete-log{
+ color:#ec8b92;border-color:color-mix(in srgb,#ec8b92 45%,var(--ct2-border));
+}
+#ct2App .ct4-chart-axis{font-size:11px;color:var(--ct2-quiet);margin:3px 0 11px;letter-spacing:.15px;}
+#ct2App .ct2-hist-bar .ct4-zero-bar{height:4px!important;min-height:4px;}
+#ct2App .ct4-chart-30d .ct2-hist-bar small,
+#ct2App .ct4-chart-3m .ct2-hist-bar small,
+#ct2App .ct4-chart-1y .ct2-hist-bar small,
+#ct2App .ct4-chart-all .ct2-hist-bar small{font-size:9px;white-space:nowrap;overflow:visible;font-variant-numeric:tabular-nums;}
+#ct2App .ct2-seven-bars{gap:4px;}
+#ct2App .ct2-chart-legend{flex-wrap:wrap;gap:8px 13px;}
+#ct2App .ct2-history-goal{padding:9px 10px;border-radius:10px;background:var(--ct2-surface);font-weight:600;line-height:1.5;}
+/* Compact native iOS date input. Match the adjacent caffeine input's height. */
+#ct2App .ct2-log-fields{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:end;gap:10px;
+}
+#ct2App .ct2-log-fields>.ct2-field{min-width:0;align-self:end;}
+#ct2App .ct2-log-fields input[type=date],
+#ct2App .ct2-log-fields input[type=number]{
+ display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+ height:52px!important;min-height:52px!important;
+ padding:9px 10px!important;line-height:30px!important;
+ border-radius:12px;font-size:16px!important;
+}
+#ct2App .ct2-date-field input[type=date]{-webkit-appearance:none;appearance:none;color-scheme:dark;}
+html[data-ct2-theme=light] #ct2App .ct2-date-field input[type=date]{color-scheme:light;}
+#ct2App .ct2-date-field input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left;line-height:30px;}
+#ct2App .ct3-log-topline{margin:18px 0 14px;}
+#ct2App .ct4-size-title{display:block;margin-bottom:9px;color:var(--ct2-secondary);font-size:13px;font-weight:650;}
+#ct2App .ct4-size-choices{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;padding:1px 1px 6px;}
+#ct2App .ct4-size-choice{flex:0 0 auto;min-width:93px;max-width:138px;
+ border:1px solid var(--ct2-border);border-radius:13px;background:var(--ct2-card);color:var(--ct2-text);
+ display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 14px;text-align:left;
+}
+#ct2App .ct4-size-choice.active{border-color:var(--ct2-accent);background:color-mix(in srgb,var(--ct2-accent) 12%,var(--ct2-card));}
+#ct2App .ct4-size-choice strong{font-size:15px;white-space:nowrap;}
+#ct2App .ct4-size-choice small{font-size:11px;color:var(--ct2-secondary);white-space:nowrap;}
+#ct2App .ct4-brand-groups{display:flex;flex-direction:column;gap:11px;}
+#ct2App .ct4-brand-group{overflow:hidden;}
+#ct2App .ct4-brand-button{display:flex;align-items:center;justify-content:space-between;gap:12px;
+ background:transparent;color:var(--ct2-text);border:0;width:100%;padding:16px 18px;text-align:left;
+}
+#ct2App .ct4-brand-button span{display:flex;flex-direction:column;gap:3px;}
+#ct2App .ct4-brand-button strong{font-size:15px;}
+#ct2App .ct4-brand-button small{font-size:11px;color:var(--ct2-secondary);}
+#ct2App .ct4-brand-button .ct2-icon{width:18px;height:18px;color:var(--ct2-secondary);}
+#ct2App .ct4-brand-group>.ct2-list{border-top:1px solid var(--ct2-border);}
+#ct2App .ct4-secondary-options{padding:14px 16px;margin-top:12px;display:flex;flex-direction:column;gap:12px;}
+#ct2App .ct4-secondary-title{font-size:13px;font-weight:750;color:var(--ct2-text);}
+#ct2App .ct4-secondary-mode{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ct2-secondary);}
+#ct2App .ct4-secondary-mode input{accent-color:var(--ct2-accent);width:17px;height:17px;}
+#ct2App .ct4-secondary-picker{display:flex;justify-content:space-between;align-items:center;gap:10px;
+ background:var(--ct2-surface);border:1px solid var(--ct2-border);border-radius:11px;padding:10px 12px;font-size:12px;color:var(--ct2-secondary);}
+#ct2App .ct4-secondary-picker[hidden]{display:none;}
+#ct2App .ct4-secondary-picker input{height:34px;width:50px;border:2px solid var(--ct2-border);border-radius:8px;background:transparent;}
+#ct2App .ct4-color-custom{display:flex;align-items:center;gap:7px;border:1px solid var(--ct2-border);border-radius:10px;padding:5px 8px;
+ background:var(--ct2-surface);font-size:12px;color:var(--ct2-text);cursor:pointer;}
+#ct2App .ct4-color-custom input[type=color]{width:30px;height:30px;border:2px solid var(--ct2-secondary);border-radius:50%;padding:2px;background:transparent;}
+#ct2App .ct4-color-custom .ct2-icon{width:13px;height:13px;color:var(--ct2-secondary);}
+#ct2App .ct2-portions{margin-top:12px;}
+#ct2App .ct2-partial-toggle{font-size:13px;}
+@media(max-width:360px){
+ #ct2App .ct2-log-fields{gap:6px;}
+ #ct2App .ct2-log-fields input[type=date],#ct2App .ct2-log-fields input[type=number]{padding:8px!important;font-size:14px!important;}
+ #ct2App .ct4-size-choice{min-width:83px;padding:11px 12px;}
+ #ct2App .ct2-chart-legend{gap:5px;}
+}
+
+#ct2App .ct4-track-word{color:var(--ct2-accent);}

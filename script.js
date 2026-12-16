@@ -1,5 +1,5 @@
 
-/* CaffTrack 1.4: optional drink decoration and exact 30-minute time. */
+/* CaffTrack 1.5: optional drink decoration and exact 30-minute time. */
 const V15_COLORS = Object.freeze({blue:'#659fcb',purple:'#a282d2',pink:'#e39ac2',teal:'#59abb0',coral:'#e39b86',gold:'#caa45b'});
 let v15SelectedColors = {log:'blue',savedDrink:'blue',editSavedDrink:'blue',editDrink:'blue'};
 function chooseDrinkColor(form, color) {
@@ -51,8 +51,21 @@ function v15FillLoggerFromDrink(drink){
 }
 function v15ValidateOunces(form){const result=v15Ounces(form);return result!==false;}
 
+// Production storage retains existing CaffTrack records in place.
+// Production storage: reuse existing on-device records without resetting them.
 const STORAGE_KEY = "caffTrackData";
-const APP_VERSION = "1.4 Beta";
+// Before the first 2.0 write, make a one-time copy of the raw 1.x data.
+// This is not a substitute for the user's exported JSON backup.
+try {
+    const previous = localStorage.getItem(STORAGE_KEY);
+    if (previous && localStorage.getItem('caffTrackPre2Backup') === null) {
+        localStorage.setItem('caffTrackPre2Backup', previous);
+    }
+} catch (error) {
+    console.warn('Could not create the local pre-2.0 backup. Export a JSON backup manually.', error);
+}
+try {if(localStorage.getItem('caffTrackName')===null){const n=localStorage.getItem('caffTrackPreview5Name') || localStorage.getItem('caffTrackPreview4Name') || localStorage.getItem('caffTrackPreview3Name') || localStorage.getItem('caffTrackPreview2Name') || localStorage.getItem('caffTrackName');if(n!==null)localStorage.setItem('caffTrackName',n);}} catch(e){}
+const APP_VERSION = "2.0 Beta";
 const MAX_CAFFEINE_PER_DRINK = 999;
 
 let data = loadData();
@@ -4666,29 +4679,50 @@ function loadName() {
 }
 
 
+function toggleOnboardingGoal() {
+    const mode = document.querySelector('input[name="onboardGoal"]:checked')?.value || 'track';
+    const extra = document.getElementById('ct7-goal-fields');
+    const amount = document.getElementById('onboardGoalAmount');
+    if (extra) extra.hidden = mode !== 'limit';
+    if (amount) amount.required = mode === 'limit';
+    document.getElementById('ct7-validation')?.replaceChildren();
+}
+
 function commitWithName() {
-    const input =
-        document.getElementById(
-            "commitmentName"
-        );
-
-    const name =
-        input.value.trim();
-
+    const input = document.getElementById('commitmentName');
+    const name = input?.value?.trim() || '';
+    const error = document.getElementById('ct7-validation');
     if (!name) {
-        input.focus();
-
-        input.placeholder =
-            "Please enter your name";
-
+        if (error) error.textContent = 'Please enter your name.';
+        input?.focus();
         return;
     }
 
-    saveName(name);
+    const mode = document.querySelector('input[name="onboardGoal"]:checked')?.value || 'track';
+    const amountInput = document.getElementById('onboardGoalAmount');
+    let goal = null;
+    if (mode === 'limit') {
+        const raw = amountInput?.value?.trim() || '';
+        goal = Number(raw);
+        if (!raw || !Number.isInteger(goal) || goal < 0 || goal > 9999) {
+            if (error) error.textContent = 'Enter a daily limit between 0 and 9,999 mg.';
+            amountInput?.focus();
+            return;
+        }
+    }
 
+    // First-launch preferences use the CaffTrack 2.0 data model.
+    // Never clear historical drinks, colors, goals, or other user preferences.
+    const prefs = data.ct2 && typeof data.ct2 === 'object' ? data.ct2 : {};
+    const day = dateKey(new Date());
+    const existingEvents = Array.isArray(prefs.goalEvents) ? prefs.goalEvents : [];
+    const goalEvents = existingEvents.filter(event => event?.date !== day);
+    goalEvents.push({ date: day, goal });
+    data.ct2 = { ...prefs, goal, goalEvents, goalPromptSeen: true };
+
+    saveName(name);
     commitToQuit();
 }
-
 
 /* =========================
    DATA NORMALIZATION
@@ -6340,7 +6374,7 @@ document.addEventListener(
 
         preparePastDatePicker();
 
-        registerServiceWorker();
+        // Preview does not register a service worker or replace a live cache.
 
         if (hasCommitted()) {
             closeCommitment();

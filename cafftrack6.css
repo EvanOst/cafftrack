@@ -1,0 +1,25 @@
+/* CaffTrack 2.0 Preview 6: global profile header and All Time mountain trend. */
+#ct2App .ct2-header{gap:8px}
+#ct2App .ct2-brand{min-width:0;flex:1 1 auto;gap:9px}
+#ct2App .ct2-brand>strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ct2App .ct2-head-profile.ct6-profile-trigger{
+  width:auto;height:44px;min-width:0;flex:0 1 auto;max-width:44%;
+  display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;
+  padding:2px 0 2px 4px;border:0;background:transparent;
+  color:var(--ct2-text);
+}
+#ct2App .ct6-header-name{font-size:13px;font-weight:700;line-height:1.2;max-width:95px;
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ct2-text)}
+#ct2App .ct6-header-avatar{box-sizing:border-box;width:40px;height:40px;min-width:40px;border:1px solid var(--ct2-border);
+ border-radius:50%;display:grid;place-items:center;background:var(--ct2-card);color:var(--ct2-text);
+ font-size:16px;font-weight:750;background-repeat:no-repeat;background-size:cover;background-position:center;overflow:hidden;}
+#ct2App .ct6-header-avatar .ct2-icon{width:21px;height:21px}
+#ct2App .ct6-header-avatar.ct3-has-photo{color:transparent;font-size:0;}
+@media (max-width:370px){
+ #ct2App .ct2-header{gap:5px}
+ #ct2App .ct2-brand{gap:6px}
+ #ct2App .ct5-wordmark{font-size:22px}
+ #ct2App .ct6-header-name{font-size:12px;max-width:59px}
+ #ct2App .ct6-header-avatar{width:36px;height:36px;min-width:36px}
+ #ct2App .ct2-head-profile.ct6-profile-trigger{gap:5px}
+}

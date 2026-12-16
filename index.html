@@ -5,38 +5,50 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>CaffTrack</title>
-<meta content="#3d6f9f" name="theme-color"/>
+<meta content="#0D0F13" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
-<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
 <meta content="CaffTrack" name="apple-mobile-web-app-title"/>
 <link href="manifest.json" rel="manifest"/>
-<link href="style.css?v=1.4-calendar-fix" rel="stylesheet"/>
+<link rel="apple-touch-icon" href="assets/cafftrack-icon-192.png"/>
+<link href="style.css?v=2.0-beta-1" rel="stylesheet"/>
+<link href="cafftrack2.css?v=2.0-beta-1" rel="stylesheet"/><link href="cafftrack3.css?v=2.0-beta-1" rel="stylesheet"/><link href="cafftrack4.css?v=2.0-beta-1" rel="stylesheet"/>
+<link href="cafftrack5.css?v=2.0-beta-1" rel="stylesheet"/><link href="cafftrack6.css?v=2.0-beta-1" rel="stylesheet"/><link href="cafftrack7.css?v=2.0-beta-1" rel="stylesheet"/>
 </head>
 <body>
-<!-- COMMITMENT / ONBOARDING -->
+<!-- CAFFTRACK 2.0 FIRST-LAUNCH ONBOARDING -->
 <div class="commitment-screen" id="commitmentScreen">
-<div class="commitment-card">
-<div class="commitment-icon">🌱</div>
-<p class="eyebrow">WELCOME TO CAFFTRACK</p>
-<h1>Ready to make a change?</h1>
-<p>
-            CaffTrack helps you understand your caffeine use,
-            track your progress, and work toward becoming
-            caffeine-free.
-        </p>
-<p>
-            When you're ready, make your commitment.
-            Your journey starts today.
-        </p>
-<input autocomplete="name" class="commitment-name-input" id="commitmentName" maxlength="30" placeholder="What's your name?" type="text"/>
-<button class="commitment-button" onclick="commitWithName()" type="button">
-            I'm Ready — Commit
-        </button>
-<small>
-            You can still track caffeine after committing.
-            One day doesn't erase your progress.
-        </small>
-</div>
+  <div class="commitment-card">
+    <div class="ct7-welcome-brand" aria-label="CaffTrack">
+      <img src="assets/cafftrack-coffee-mark.png" alt="" />
+      <span>Caff<span>Track</span></span>
+    </div>
+    <p class="ct7-welcome-kicker">WELCOME TO CAFFTRACK</p>
+    <h1>Track caffeine your way.</h1>
+    <p class="ct7-welcome-desc">Understand what you drink, spot your patterns, and make progress at your own pace.</p>
+    <form id="ct7-onboard-form" onsubmit="event.preventDefault();commitWithName()">
+      <label class="ct7-field-label" for="commitmentName">What should we call you?</label>
+      <input autocomplete="given-name" class="commitment-name-input" id="commitmentName" maxlength="30" placeholder="Your name" required type="text" />
+      <fieldset class="ct7-goal-options">
+        <legend>How would you like to start?</legend>
+        <label class="ct7-goal-choice">
+          <input type="radio" name="onboardGoal" value="track" checked onchange="toggleOnboardingGoal()" />
+          <span><strong>Just track my caffeine</strong><small>See what you drink, without a daily limit.</small></span>
+        </label>
+        <label class="ct7-goal-choice">
+          <input type="radio" name="onboardGoal" value="limit" onchange="toggleOnboardingGoal()" />
+          <span><strong>Set a daily limit</strong><small>See how much caffeine you have left each day.</small></span>
+        </label>
+        <div id="ct7-goal-fields" hidden>
+          <label class="ct7-field-label" for="onboardGoalAmount">Daily caffeine limit (mg)</label>
+          <div class="ct7-limit-row"><input id="onboardGoalAmount" type="number" inputmode="numeric" min="0" max="9999" step="1" value="400" /><span>mg/day</span></div>
+        </div>
+      </fieldset>
+      <p class="ct7-validation" id="ct7-validation" role="alert" aria-live="polite"></p>
+      <button class="commitment-button" type="submit">Start tracking <span aria-hidden="true">→</span></button>
+    </form>
+    <small class="ct7-welcome-footnote">Your information stays on this device. You can change your goal anytime in Settings.</small>
+  </div>
 </div>
 <!-- APP -->
 <div class="app">
@@ -530,7 +542,7 @@
             </a>
 </div>
 </div>
-<div class="app-version">CaffTrack · v1.4 Beta</div>
+<div class="app-version">CaffTrack · v1.5.2 Beta</div>
 </main>
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav">
@@ -749,37 +761,7 @@
         </button>
 </div>
 </div>
-<!-- DEVELOPER -->
-<button id="devButton" onclick="toggleDev()" type="button">
-    DEV
-</button>
-<div id="devPanel">
-<strong>
-        DEVELOPER MODE
-    </strong>
-<div id="devDate"></div>
-<div class="dev-commitment">
-<label for="devCommitmentDate">
-            Commitment Date
-        </label>
-<input id="devCommitmentDate" type="date"/>
-<button onclick="changeDevCommitmentDate()" type="button">
-            Change Commitment
-        </button>
-</div>
-<div class="dev-buttons">
-<button onclick="changeDevDay(-1)" type="button">
-            ← Day
-        </button>
-<button onclick="resetDev()" type="button">
-            Today
-        </button>
-<button onclick="changeDevDay(1)" type="button">
-            Day →
-        </button>
-</div>
-</div>
-<script src="script.js?v=1.4-trend-fix"></script>
+<script src="script.js?v=2.0-beta-1"></script>
 <!-- EDIT HISTORY DRINK MODAL -->
 <div class="edit-drink-overlay hidden" id="editDrinkOverlay">
 <div aria-labelledby="editDrinkTitle" aria-modal="true" class="edit-drink-modal" role="dialog">
@@ -811,5 +793,6 @@
 </form>
 </div>
 </div>
-</div></body>
+</div><script src="cafftrack2.js?v=2.0-beta-1"></script>
+</body>
 </html>

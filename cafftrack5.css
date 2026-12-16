@@ -1,0 +1,24 @@
+/* Preview 5: mountain charts and selective can-size controls. Keep Preview 4 dock unchanged. */
+#ct2App .ct5-wordmark{display:inline-flex;align-items:baseline;gap:0;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.6px;white-space:nowrap;}
+#ct2App .ct5-wordmark>span{font:inherit!important;letter-spacing:inherit!important;line-height:inherit!important;}
+#ct2App .ct5-wordmark .ct4-track-word{color:var(--ct2-accent)!important;}
+#ct2App .ct4-size-picker[hidden]{display:none!important;}
+#ct2App .ct5-mountain-intro{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ct2-secondary);font-size:12px;margin:10px 0 2px;}
+#ct2App .ct5-mountain-intro small{font-size:10px;color:var(--ct2-quiet);text-align:right;line-height:1.35;}
+#ct2App .ct5-mountain-wrap{width:100%;overflow:hidden;}
+#ct2App .ct5-mountain-chart{display:block;width:100%;height:auto;max-height:230px;overflow:visible;}
+#ct2App .ct5-trend-grid{stroke:var(--ct2-border);stroke-width:1;opacity:.66;}
+#ct2App .ct5-trend-line{fill:none;stroke:var(--ct2-accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+#ct2App .ct5-trend-over{fill:none;stroke:var(--ct2-over);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;}
+#ct2App .ct5-trend-goal{fill:none;stroke:var(--ct2-over);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round;stroke-linecap:round;}
+#ct2App .ct5-trend-point{fill:var(--ct2-accent);stroke:var(--ct2-card);stroke-width:1.5;opacity:.8;}
+#ct2App .ct5-trend-date{font-size:10px;fill:var(--ct2-secondary);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+#ct2App .ct5-trend-legend{display:flex;flex-wrap:wrap;gap:10px 15px;align-items:center;padding-top:5px;color:var(--ct2-secondary);font-size:11px;}
+#ct2App .ct5-trend-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+#ct2App .ct5-swatch{width:14px;height:4px;border-radius:4px;background:var(--ct2-accent);display:inline-block;}
+#ct2App .ct5-swatch-goal{background:var(--ct2-over);border-top:2px dashed var(--ct2-card);height:5px;}
+#ct2App .ct5-swatch-over{background:var(--ct2-over);}
+#ct2App .ct5-trend-empty{font-size:12px;padding:25px 8px;color:var(--ct2-secondary);}
+#ct2App .ct5-photo-status{min-height:16px;font-size:12px;line-height:1.5;color:var(--ct2-secondary);margin:10px 0 0;}
+#ct2App [data-ct2-action="save-profile-photo"]:disabled{opacity:.65;cursor:wait;}
+@media(max-width:370px){#ct2App .ct5-wordmark{font-size:23px;}#ct2App .ct5-mountain-intro{flex-direction:column;align-items:flex-start;gap:2px;}}
