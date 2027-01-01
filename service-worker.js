@@ -1,14 +1,20 @@
-const build='2.1-b6-r6-local1';
+const build='2.1-b7-local1';
 const scope=new URL(self.registration.scope);
 const cacheName='cafftrack-'+build+':'+scope.pathname;
 const policies=['privacy-policy','consumer-health-data-policy','terms-of-service','medical-disclaimer'];
-const styles=['style.css','cafftrack6-legal.css',...[2,3,4,5,6,7,21].map(n=>'cafftrack'+n+'.css')];
-const scripts=['legal.js','dialogs.js','limits.js','feedback.js','backup-payload.js','firebase-config.js','backup.js','cafftrack2.js','script.js'];
+const styles=['styles/app.css','styles/legal.css'];
+const scripts=['scripts/interface.js','scripts/payload.js','scripts/recovery.js','scripts/model.js','scripts/tracker.js'];
 const appFiles=['index.html','manifest.json','assets/cafftrack-coffee-mark.png','assets/cafftrack-icon-192.png','assets/cafftrack-icon-512.png',
  ...policies.map(name=>'legal/'+name+'.html'), ...[...styles,...scripts].map(name=>name+'?v='+build)];
-// Also remove cached cloud code for this scope when replacing a private worker.
-const appPaths=new Set([...appFiles.map(file=>file.split('?')[0]),'cloud.js']);
-const localConfiguration='window.CAFFTRACK_FIREBASE = null;';
+
+// Purge superseded app paths from older caches at this scope. Leave unrelated
+// paths and other service worker scopes alone.
+const retiredPaths=[
+ 'style.css','cafftrack6-legal.css',...[2,3,4,5,6,7,21].map(n=>'cafftrack'+n+'.css'),
+ 'legal.js','dialogs.js','limits.js','feedback.js','backup-payload.js','firebase-config.js',
+ 'backup.js','cafftrack2.js','cloud.js','script.js','assets/cafftrack-logo-original.png'
+];
+const appPaths=new Set([...appFiles.map(file=>file.split('?')[0]),...retiredPaths]);
 const releaseMarker='<meta name="cafftrack-build" content="'+build+'"/>';
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -16,15 +22,13 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  // Install the complete release together. A partial upload cannot become the offline app.
  await cache.addAll(appFiles.map(file=>new Request(new URL(file,scope),{cache:'reload'})));
  const shell=await cache.match('index.html');
- const legalStyle=await cache.match('cafftrack6-legal.css?v='+build);
- const welcomeStyle=await cache.match('cafftrack7.css?v='+build);
- const legalScript=await cache.match('legal.js?v='+build);
- const config=await cache.match('firebase-config.js?v='+build);
+ const legalStyle=await cache.match('styles/legal.css?v='+build);
+ const appStyle=await cache.match('styles/app.css?v='+build);
+ const interfaceScript=await cache.match('scripts/interface.js?v='+build);
  if(!(await shell.text()).includes(releaseMarker)
   || !(await legalStyle.text()).includes('--ct-legal-build:'+build)
-  || !(await welcomeStyle.text()).includes('--ct-welcome-build:'+build)
-  || !(await legalScript.text()).includes("const build = '"+build+"'")
-  || !(await config.text()).split(/\r?\n/).includes(localConfiguration)){
+  || !(await appStyle.text()).includes('--ct-welcome-build:'+build)
+  || !(await interfaceScript.text()).includes("const build = '"+build+"'")){
   throw Error('CaffTrack release files do not match');
  }
  await self.skipWaiting();

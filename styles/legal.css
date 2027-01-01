@@ -1,5 +1,5 @@
 body.ct26-booting{overflow:hidden}
-#ct26-legal-gate{--ct-legal-build:2.1-b6-r6-local1}
+#ct26-legal-gate{--ct-legal-build:2.1-b7-local1}
 #ct26-legal-gate.commitment-screen{z-index:20000}
 #ct26-legal-gate[hidden],#ct26-feedback-copy[hidden]{display:none!important}
 .ct26-policy-page{margin:0;background:#0b0d12;color:#f4f5f7}

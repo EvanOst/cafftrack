@@ -1,5 +1,5 @@
 /* CaffTrack 2.1 Beta R6.
-   Existing script.js and the caffTrackData storage key are intentionally preserved.
+   The existing data model and caffTrackData storage key are intentionally preserved.
    The redesigned interface keeps existing caffeine records. */
 (() => {
 'use strict';
@@ -277,14 +277,19 @@ function header(title,sub='',back=false){
  const avatar=initial?esc(initial):ic('person');
  return `<header class="ct2-header"><div class="ct2-brand"><span class="ct2-symbol" role="img" aria-label="CaffTrack coffee icon"></span>${title==='home'?'<strong class="ct5-wordmark"><span>Caff</span><span class="ct4-track-word">Track</span></strong>':`<strong>${esc(title)}</strong>`}</div><button class="ct2-head-profile ct6-profile-trigger" type="button" data-ct2-action="profile" aria-label="Open profile${name?' for '+esc(name):''}"><span class="ct6-header-name">${esc(name||'Profile')}</span><span class="ct6-header-avatar" data-header-avatar="1" aria-hidden="true">${avatar}</span></button></header>${sub?`<p class="ct2-kicker">${esc(sub)}</p>`:''}`;
 }
+function limitRingText(value,label){
+ const text=fmt(value);
+ const size=text.length>=12?' ct2-ring-compact':text.length>=8?' ct2-ring-long':text.length>=5?' ct2-ring-medium':'';
+ return '<div class="ct2-ring-text'+size+'"><strong>'+text+'</strong><small>'+label+'</small></div>';
+}
 function ring(){const used=Number(data.days[keyOf(today())]?.caffeine||0),limit=threshold(),c=2*Math.PI*45;
  if(limit===null)return `<div class="ct2-goal-ring ct2-goal-none"><svg viewBox="0 0 112 112" aria-label="${fmt(used)} milligrams tracked today"><circle cx="56" cy="56" r="45" class="ct2-ring-track"/><circle cx="56" cy="56" r="45" class="ct2-ring-fill" stroke-dasharray="0 ${c.toFixed(2)}"/></svg><div class="ct2-ring-text"><strong>${fmt(used)}</strong><small>mg tracked</small></div></div>`;
  if(used>limit){
   const excess=used-limit;
-  return `<div class="ct2-goal-ring ct21-over"><svg viewBox="0 0 112 112" role="img" aria-label="${fmt(excess)} mg over limit"><circle cx="56" cy="56" r="45" class="ct2-ring-fill ct22-ring-over"/></svg><div class="ct2-ring-text"><strong>${fmt(excess)}</strong><small>mg over limit</small></div></div>`;
+  return `<div class="ct2-goal-ring ct2-limit-ring ct21-over"><svg viewBox="0 0 112 112" role="img" aria-label="${fmt(excess)} mg over limit"><circle cx="56" cy="56" r="45" class="ct2-ring-fill ct22-ring-over"/></svg>${limitRingText(excess,'mg over limit')}</div>`;
  }
  const left=Math.max(0,limit-used),progress=limit>0?Math.max(0,Math.min(1,left/limit)):0;
- return `<div class="ct2-goal-ring"><svg viewBox="0 0 112 112" role="img" aria-label="${fmt(left)} milligrams below your ${fmt(limit)} milligram limit"><circle cx="56" cy="56" r="45" class="ct2-ring-track"/><circle cx="56" cy="56" r="45" class="ct2-ring-fill" stroke-dasharray="${(progress*c).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 56 56)"/></svg><div class="ct2-ring-text"><strong>${fmt(left)}</strong><small>${limit===0?'zero limit':'mg below limit'}</small></div></div>`;}
+ return `<div class="ct2-goal-ring${limit===0?'':' ct2-limit-ring'}"><svg viewBox="0 0 112 112" role="img" aria-label="${fmt(left)} milligrams below your ${fmt(limit)} milligram limit"><circle cx="56" cy="56" r="45" class="ct2-ring-track"/><circle cx="56" cy="56" r="45" class="ct2-ring-fill" stroke-dasharray="${(progress*c).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 56 56)"/></svg>${limitRingText(left,limit===0?'zero limit':'mg below limit')}</div>`;}
 function home(){const key=keyOf(today()),logs=allEntries(key),used=Number(data.days[key]?.caffeine||0),g=threshold();
  return `${header('home')}<section class="ct2-goal-card ct2-card"><div class="ct2-today-top"><div><p class="ct2-small-title">TODAY'S CAFFEINE <button class="ct2-help" data-ct2-action="goalhelp" aria-label="What does this counter mean?">${ic('help')}</button></p><strong class="ct2-hero-number">${fmt(used)}<span> mg</span></strong><button class="ct2-goal-edit" data-ct2-action="goal">${g===null?'Set a daily limit':`Daily limit: ${fmt(g)} mg`} ${ic('pencil')}</button><p class="ct2-muted ct2-goal-status">${g===null?'Tracking caffeine without a daily limit':used>g?'Daily limit exceeded':used===g?'At your limit · maximum reached':`${fmt(Math.max(0,g-used))} mg below your limit`}</p></div>${ring()}</div><div class="ct2-stat-track" aria-label="Three customizable statistics">${prefStats().map((x,i)=>statCard(x,i)).join('')}</div><div class="ct2-stat-hint">Tap any statistic to customize</div></section><div class="ct2-section-label"><h2>Today's Drinks</h2><button data-ct2-page="history" class="ct2-text-button">History ${ic('next')}</button></div><div class="ct2-card ct2-list">${logs.length?logs.map(e=>logRow(key,e)).join(''):`<div class="ct2-empty">No drinks logged today.<small>Tap the + to log a drink.</small></div>`}</div><div class="ct2-section-label"><h2>Last 7 days</h2><button class="ct2-text-button" data-ct2-page="history">Explore history ${ic('next')}</button></div><div class="ct2-card ct2-week-card">${chartHtml(Array.from({length:7},(_,i)=>keyOf(cloneDate(today(),i-6))).filter(k=>k>=keyOf(historyTrackingStart())),'7d')}</div>`;}
 function logRow(key,e){const saved=lookupForEntry(e)||e,id=String(e.id),section='logs:'+key,open=state.expanded.get(section)===id,rating=saved?.rating??e.rating;
