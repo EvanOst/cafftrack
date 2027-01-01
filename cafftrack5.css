@@ -1,7 +1,7 @@
 /* Preview 5: mountain charts and selective can-size controls. Keep Preview 4 dock unchanged. */
 #ct2App .ct5-wordmark{display:inline-flex;align-items:baseline;gap:0;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.6px;white-space:nowrap;}
 #ct2App .ct5-wordmark>span{font:inherit!important;letter-spacing:inherit!important;line-height:inherit!important;}
-#ct2App .ct5-wordmark .ct4-track-word{color:var(--ct2-accent)!important;}
+#ct2App .ct5-wordmark .ct4-track-word{color:var(--ct23-accent-text,var(--ct2-accent))!important;}
 #ct2App .ct4-size-picker[hidden]{display:none!important;}
 #ct2App .ct5-mountain-intro{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ct2-secondary);font-size:12px;margin:10px 0 2px;}
 #ct2App .ct5-mountain-intro small{font-size:10px;color:var(--ct2-quiet);text-align:right;line-height:1.35;}
@@ -11,7 +11,7 @@
 #ct2App .ct5-trend-line{fill:none;stroke:var(--ct2-accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
 #ct2App .ct5-trend-over{fill:none;stroke:var(--ct2-over);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;}
 #ct2App .ct5-trend-goal{fill:none;stroke:var(--ct2-over);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round;stroke-linecap:round;}
-#ct2App .ct5-trend-point{fill:var(--ct2-accent);stroke:var(--ct2-card);stroke-width:1.5;opacity:.8;}
+#ct2App .ct5-trend-point{fill:var(--ct2-accent);stroke:var(--ct27-point-edge,transparent);stroke-width:1.5;}
 #ct2App .ct5-trend-date{font-size:10px;fill:var(--ct2-secondary);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
 #ct2App .ct5-trend-legend{display:flex;flex-wrap:wrap;gap:10px 15px;align-items:center;padding-top:5px;color:var(--ct2-secondary);font-size:11px;}
 #ct2App .ct5-trend-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}

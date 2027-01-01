@@ -1,0 +1,65 @@
+body.ct26-booting{overflow:hidden}
+#ct26-legal-gate{--ct-legal-build:2.1-b6-r6-local1}
+#ct26-legal-gate.commitment-screen{z-index:20000}
+#ct26-legal-gate[hidden],#ct26-feedback-copy[hidden]{display:none!important}
+.ct26-policy-page{margin:0;background:#0b0d12;color:#f4f5f7}
+.ct26-policy-shell{box-sizing:border-box;width:min(100%,700px);margin:0 auto;padding:clamp(18px,5vw,38px);font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.ct26-policy-shell h1{font-size:clamp(26px,5vw,36px);line-height:1.17}
+.ct26-policy-shell h2{font-size:1.3rem;margin:1.6em 0 .45em}
+.ct26-policy-shell a{color:#91caff}
+.ct26-policy-draft{font-size:.88rem}
+.ct26-policy-shell nav{display:grid;gap:.45rem;margin:1.1rem 0}
+.ct26-policy-shell nav a{display:block;padding:.15rem 0}
+.ct26-policy-shell .ct26-health-link{font-weight:750}
+.ct26-acceptance-label{display:flex;gap:.75rem;align-items:flex-start}
+.ct26-acceptance-label input{width:20px;height:20px;flex-shrink:0;margin-top:.28em;accent-color:#3079c8}
+#ct26-legal-form .commitment-button{width:100%;min-height:44px;margin-top:14px;color:var(--ct22-on-accent,#000)!important;box-shadow:inset 0 0 0 1px var(--ct27-welcome-outline,transparent)!important}
+#ct26-legal-form .commitment-button:disabled{background:var(--cw-surface,#1a1b1f)!important;color:var(--cw-muted,#aaaab2)!important;border:1px solid var(--cw-border,#303137);box-shadow:none!important;cursor:not-allowed}
+#ct26-legal-error{color:#ffb1b1}
+html[data-ct2-theme="light"] #ct26-legal-error{color:#9e2020}
+@media(prefers-color-scheme:light){
+ .ct26-policy-page{background:#f5f7fb;color:#171b20}
+ .ct26-policy-shell a{color:#1558a2}
+}
+#ct2App #ct26-feedback textarea,#ct2App #ct26-feedback select{box-sizing:border-box;width:100%;min-height:44px;padding:10px;border:1px solid var(--ct2-border);border-radius:12px;color:var(--ct2-text);background:var(--ct2-surface);font:inherit;font-size:16px}
+#ct2App #ct26-feedback textarea{resize:vertical}
+#ct2App .ct26-feedback-email{display:grid;place-items:center;text-decoration:none;box-sizing:border-box}
+#ct2App .ct26-feedback-email[aria-disabled="true"],#ct2App #ct26-feedback button:disabled{opacity:.55}
+#ct2App .ct26-consent label{display:flex;align-items:flex-start;gap:.6rem;margin-top:.8rem;color:var(--ct2-text)}
+#ct2App .ct26-consent input{width:20px;height:20px;flex-shrink:0;accent-color:var(--ct2-accent)}
+#ct2App #ct21-panel .ct26-consent ul{color:var(--ct2-secondary);line-height:1.6;padding-inline-start:1.3em}
+#ct2App .ct26-consent a{color:var(--ct23-accent-text,var(--ct2-text))}
+#ct26-welcome-policy{display:block;margin-bottom:14px;color:var(--ct23-welcome-text,var(--cw-accent))}
+#ct2App .ct26-settings-legal{display:grid;gap:0}
+#ct2App .ct26-settings-legal a{padding:12px;color:var(--ct23-accent-text,var(--ct2-text))}
+#ct26-legal-gate.commitment-screen{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+body.ct26-booting #ct26-legal-gate .commitment-card{box-sizing:border-box;padding:clamp(16px,5vw,26px);margin-block:auto;flex-shrink:0}
+#ct26-legal-gate .ct7-welcome-brand{margin-bottom:13px}
+#ct26-legal-gate .ct7-welcome-desc{margin-bottom:12px}
+.ct27-legal-links{display:grid;margin-bottom:13px}
+.ct27-legal-links a{display:flex;align-items:center;min-height:36px;font-size:14px;color:var(--ct23-welcome-text,var(--cw-text));text-underline-offset:3px}
+.ct27-legal-links .ct26-health-link{font-weight:760;min-height:44px}
+.ct26-acceptance-label{padding:10px;border:1px solid var(--cw-border);border-radius:12px;font-size:14px;line-height:1.45}
+.ct26-acceptance-label input{accent-color:var(--cw-accent)}
+#ct26-legal-error:empty{display:none}
+#ct26-legal-gate :focus-visible,.ct27-dialog :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ct27-dialog{box-sizing:border-box;max-width:min(460px,calc(100% - 24px));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:20px;border:1px solid #383b42;border-radius:20px;background:#1b1c20;color:#f7f7f8;overscroll-behavior:contain;overflow:auto}
+html[data-ct2-theme="light"] .ct27-dialog{background:#fff;color:#141518;border-color:#dedee3}
+.ct27-dialog::backdrop{background:#000a}
+.ct27-dialog h2{font:750 21px/1.25 system-ui;margin:0 0 12px;color:inherit}
+.ct27-dialog p{font:15px/1.55 system-ui;white-space:pre-line;overflow-wrap:anywhere}
+.ct27-dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}
+.ct27-dialog button{min-height:44px;padding:8px 14px;border:1px solid currentColor;border-radius:11px;background:transparent;color:inherit;font:700 14px system-ui}
+.ct27-dialog .ct27-confirm-action{background:var(--ct27-dialog-accent,#55a8ff);color:var(--ct27-dialog-ink,#000);border-color:var(--ct27-dialog-outline,transparent)}
+.ct27-dialog .ct29-destructive{background:#b42318;color:#fff;border-color:#ef8076}
+.ct27-dialog .ct29-destructive:focus-visible{outline-color:#f7f7f8}
+html[data-ct2-theme="light"] .ct27-dialog .ct29-destructive:focus-visible{outline-color:#141518}
+#ct27-policy-viewer{max-width:min(640px,calc(100% - 24px));width:100%}
+#ct27-policy-viewer > button{position:sticky;top:0;background:inherit}
+#ct27-policy-viewer article{padding-top:12px;overflow-wrap:anywhere}
+#ct27-policy-viewer article h1{font:770 24px/1.2 system-ui;color:inherit}
+#ct27-policy-viewer article p{white-space:normal}
+.ct27-limit-guidance{font-size:14px;line-height:1.45;margin:12px 0}
+.ct27-limit-guidance a{color:inherit;font-weight:700;text-underline-offset:2px}
+.ct27-limit-warning:not(:empty){font-weight:700;border:1px solid currentColor;border-radius:10px;padding:8px}
+.ct27-limit-warning:empty{display:none}

@@ -52,7 +52,7 @@ html[data-ct2-theme=light] #ct2App .ct2-date-field input[type=date]{color-scheme
  border:1px solid var(--ct2-border);border-radius:13px;background:var(--ct2-card);color:var(--ct2-text);
  display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 14px;text-align:left;
 }
-#ct2App .ct4-size-choice.active{border-color:var(--ct2-accent);background:color-mix(in srgb,var(--ct2-accent) 12%,var(--ct2-card));}
+#ct2App .ct4-size-choice.active{border-color:var(--ct23-accent-edge,var(--ct2-accent));background:color-mix(in srgb,var(--ct2-accent) 12%,var(--ct2-card));}
 #ct2App .ct4-size-choice strong{font-size:15px;white-space:nowrap;}
 #ct2App .ct4-size-choice small{font-size:11px;color:var(--ct2-secondary);white-space:nowrap;}
 #ct2App .ct4-brand-groups{display:flex;flex-direction:column;gap:11px;}
@@ -86,4 +86,4 @@ html[data-ct2-theme=light] #ct2App .ct2-date-field input[type=date]{color-scheme
  #ct2App .ct2-chart-legend{gap:5px;}
 }
 
-#ct2App .ct4-track-word{color:var(--ct2-accent);}
+#ct2App .ct4-track-word{color:var(--ct23-accent-text,var(--ct2-accent));}

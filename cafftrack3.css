@@ -24,7 +24,7 @@
 #ct2App .ct3-size-row>.ct2-field{min-width:0}
 #ct2App .ct3-size-row>.ct2-field input{width:100%;min-width:0}
 #ct2App .ct3-remove-size{width:32px;height:39px;align-self:end;border:1px solid var(--ct2-border);border-radius:10px;background:var(--ct2-surface);color:var(--ct2-text);font-size:22px}
-#ct2App .ct3-add-size{display:inline-flex;border-radius:12px;background:var(--ct2-surface);border:1px solid var(--ct2-border);color:var(--ct2-accent);padding:10px 13px;margin:1px 0 15px;font-size:12px;font-weight:750}
+#ct2App .ct3-add-size{display:inline-flex;border-radius:12px;background:var(--ct2-surface);border:1px solid var(--ct2-border);color:var(--ct23-accent-text,var(--ct2-accent));padding:10px 13px;margin:1px 0 15px;font-size:12px;font-weight:750}
 #ct2App .ct3-log-topline{margin:10px 0}
 #ct2App .ct3-log-topline .ct2-field,#ct2App .ct3-log-topline select{width:100%;max-width:100%}
 #ct2App .ct3-ounces{max-width:160px;margin:0 0 7px}
@@ -39,7 +39,7 @@
 #ct2App .ct3-rating-scale{font-size:10px;color:var(--ct2-quiet);display:flex;justify-content:space-between;gap:8px}
 #ct2App .ct3-crop-tool{margin:12px 0 18px;padding:15px;border:1px solid var(--ct2-border);border-radius:18px;background:var(--ct2-card)}
 #ct2App .ct3-crop-tool p{font-size:12px;color:var(--ct2-secondary);margin:0 0 12px}
-#ct2App #ct3-crop-canvas{display:block;width:180px;height:180px;max-width:100%;aspect-ratio:1;margin:0 auto 20px;border-radius:50%;outline:2px solid var(--ct2-accent);outline-offset:4px;object-fit:cover}
+#ct2App #ct3-crop-canvas{display:block;width:180px;height:180px;max-width:100%;aspect-ratio:1;margin:0 auto 20px;border-radius:50%;outline:2px solid var(--ct23-accent-edge,var(--ct2-accent));outline-offset:4px;object-fit:cover}
 #ct2App .ct3-crop-tool label{display:block;margin:12px 0;font-size:12px;color:var(--ct2-secondary)}
 #ct2App .ct3-crop-tool input{width:100%;display:block;accent-color:var(--ct2-accent);margin:8px 0}
 #ct2App .ct2-profile-avatar{border:0;cursor:pointer;background-position:center;background-size:cover}
@@ -47,5 +47,5 @@
 #ct2App .ct2-profile-avatar.ct3-has-photo span{font-size:15px}
 #ct2App .ct3-goal-events{margin-top:24px;border-top:1px solid var(--ct2-border);padding:15px 0;font-size:12px}
 #ct2App .ct3-goal-events>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;color:var(--ct2-secondary)}
-#ct2App .ct3-goal-events button{background:var(--ct2-surface);border:1px solid var(--ct2-border);color:var(--ct2-accent);border-radius:8px;padding:6px 9px;font-size:11px}
+#ct2App .ct3-goal-events button{background:var(--ct2-surface);border:1px solid var(--ct2-border);color:var(--ct23-accent-text,var(--ct2-accent));border-radius:8px;padding:6px 9px;font-size:11px}
 @media(max-width:370px){#ct2App .ct2-goal-card .ct2-stat{padding:9px 6px!important;min-height:96px}#ct2App .ct2-goal-card .ct2-stat strong{font-size:13px}#ct2App .ct2-goal-card .ct2-stat span:last-child{font-size:9px}#ct2App .ct2-brand strong{font-size:22px}#ct2App .ct3-size-row{gap:6px}}
